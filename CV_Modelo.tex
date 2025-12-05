@@ -1,0 +1,135 @@
+\documentclass[11pt,noto-sans]{moderncv}
+
+%---------------------------------------------------------------------------------------------------
+% DEFININDO METADADOS DO PDF
+%---------------------------------------------------------------------------------------------------
+
+
+%---------------------------------------------------------------------------------------------------
+% DEFININDO MODELO DO CV
+%---------------------------------------------------------------------------------------------------
+\moderncvstyle{banking}
+\moderncvcolor{black}
+
+%---------------------------------------------------------------------------------------------------
+% PACOTES UTILIZADOS
+%---------------------------------------------------------------------------------------------------
+\usepackage[a4paper,total={19cm,26cm}]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{setspace}
+
+%---------------------------------------------------------------------------------------------------
+% COMANDOS PERSONALIZADOS
+%---------------------------------------------------------------------------------------------------
+
+\usepackage{import}
+\makeatletter
+\@initializecommand{\makehead}{%
+	\setlength{\makeheaddetailswidth}{0.8\textwidth}%
+	\hfil%
+	\parbox{\makeheaddetailswidth}{%
+		\centering%
+		% name and title
+		\namestyle{\@firstname~\@lastname}\linebreak%
+		\vskip-1.25ex%
+		\ifthenelse{\equal{\@title}{}}{}{\titlestyle{\@title}}% \isundefined doesn't work on \@title, as LaTeX itself defines \@title (before it possibly gets redefined by \title) 
+		% optional detailed information
+		\if@details{%
+			\\%
+			\addressfont\color{color2}%
+			\ifthenelse{\isundefined{\@addressstreet}}{}{\addtomakeheaddetails{\addresssymbol\@addressstreet}%
+				\ifthenelse{\equal{\@addresscity}{}}{}{\addtomakeheaddetails[~--~]{\@addresscity}}% if \addresstreet is defined, \addresscity and \addresscountry will always be defined but could be empty
+				\ifthenelse{\equal{\@addresscountry}{}}{}{\addtomakeheaddetails[~--~]{\@addresscountry}}%
+				\flushmakeheaddetails\@firstmakeheaddetailselementtrue\\}%
+			\ifthenelse{\isundefined{\@born}}{}{\addtomakeheaddetails{\bornsymbol\@born}}%
+			\collectionloop{phones}{% the key holds the phone type (=symbol command prefix), the item holds the number
+				\addtomakeheaddetails{\csname\collectionloopkey phonesymbol\endcsname\collectionloopitem}}%
+			\ifthenelse{\isundefined{\@email}}{}{\addtomakeheaddetails{\emailsymbol\emaillink{\@email}}}%
+			\ifthenelse{\isundefined{\@homepage}}{}{\addtomakeheaddetails{\homepagesymbol\httpslink{\@homepage}}}%
+			\collectionloop{socials}{% the key holds the social type (=symbol command prefix), the item holds the link
+				\addtomakeheaddetails{\csname\collectionloopkey socialsymbol\endcsname\collectionloopitem}}%
+			\ifthenelse{\isundefined{\@extrainfo}}{}{\addtomakeheaddetails{\@extrainfo}}%
+			\flushmakeheaddetails}\fi}\\[.1em]}% need to force a \par after this to avoid weird spacing bug at the first section if no blank line is left after \makehead
+
+\makeatother
+
+% DEFININDO MYLEN e BULLET ITEM
+\newlength\mylen
+\addtolength\mylen{\linewidth}
+\addtolength\mylen{-\hintscolumnwidth}
+\addtolength\mylen{-\separatorcolumnwidth}
+\addtolength\mylen{-1mm}
+% DEFININDO MYBITEM (BULLET ITEM)
+\newcommand\mybitem[1]{%
+	\parbox[t]{3mm}{\textbullet}\parbox[t]{\mylen}{\, #1}}
+
+
+
+% DEFININDO RESUMO
+\newcommand{\resumo}[1]{\def\meuresumo{#1}}
+\newcommand{\imprimeresumo}{\meuresumo}
+
+
+%---------------------------------------------------------------------------------------------------
+% DADOS PESSOAIS
+%---------------------------------------------------------------------------------------------------
+
+\name{Chuck}{Norris}
+\title{O foda}
+\address{Texas}{USA}
+\phone{1 1}
+\email{cn@chuck.norris}
+\social[linkedin][linkedin.com/in/chucknorris]{chucknorris}
+\social[github][github.com/chucknorris]{chucknorris}
+\resumo{Procuro oportunidade para renda extra, pois, como sou o imperador do Universo, não preciso trabalhar. Quero apenas algo pra me ocupar durante algumas horas do dia e sair do tédio e ganhar uma renda extra pra doar para projetos e ONGs que cuidam de animais abandonados.}
+
+\moderncvhead{3} % default
+\moderncvbody{3}
+
+\begin{document}
+	
+	\hypersetup{pdftitle={Chuck Norris},
+							pdfsubject={Curriculum Vitae},
+							pdfkeywords={Chuck Norris, Imperador}
+		}
+		
+	\makecvtitle
+	
+	\section{\textbf{SOBRE MIM}}
+	\cvitem{}{\imprimeresumo}
+		
+	\section{\textbf{EXPERIÊNCIA PROFISSIONAL}}
+	\cventry{12 anos}{Lenhador}{Só Lenha}{Saara}{Sênior}
+	{
+		\vspace*{.25em}
+		 \textbullet \, Trabalho como lenhador na região onde hoje é conhecida como deserto do Saara \vspace{0.25em}\newline
+%		 \vspace*{.25em}
+	}
+	\singlespacing
+	\cventry[1em]{8 anos}{Assassino Profissional}{Hitman's Company}{Oriente Médio}{Sênior}
+	{
+		\vspace*{.25em}
+		\textbullet \, Trabalho como assassino profissional em mares e oceanos do Oriente Médio, com grande destaque na região entre Israel, Palestina e Jordânia. \vspace*{.25em}\newline
+		}
+	
+	\section{\textbf{FORMAÇÃO ACADÊMICA}}
+	\cventry{1950-1952}{CKD - Bacharel em Chun Kuk Do}{CNU - Chuck Norris University}{Texas}{Concluído}{}
+	\singlespacing
+	
+	\section{\textbf{HABILIDADES (apenas as faixas preta)}}
+	\cvitem{}{\mybitem{Tang Soo Do}}
+	\cvitem{}{\mybitem{Chun Kuk Do}}
+	\cvitem{}{\mybitem{Taekwondo}}
+	\cvitem{}{\mybitem{Hapkido}}
+	\cvitem{}{\mybitem{Jiu-Jitsu Brasileiro}}
+	\cvitem{}{\mybitem{Arnis Filipino}}
+	\cvitem{}{\mybitem{Judô}}	
+	\cvitem{}{\mybitem{Kyokushin}}	
+	\cvitem{}{\mybitem{Goju-ryu}}	
+	\cvitem{}{\mybitem{Kenpo}}	
+	\cvitem{}{\mybitem{American Tang Soo Do (fundador)}}	
+	
+	
+		
+\end{document}
